@@ -13,6 +13,7 @@ permalink: /
       <div class="hero-links">
         <a class="primary-link" href="{{ '/blogs/' | relative_url }}">Read my writing</a>
         <a class="quiet-link" href="https://github.com/maxchen1105">GitHub</a>
+        <a class="quiet-link" href="https://maxchen1105.carrd.co/">Carrd</a>
       </div>
     </div>
     <figure class="math-figure">
@@ -21,6 +22,21 @@ permalink: /
         <span>Gradient descent</span>
         <span class="figure-equation"><i>f</i>(<i>x</i>, <i>y</i>) = <i>x</i>² − 2<i>xy</i> + 3<i>y</i>²</span>
       </figcaption>
+    </figure>
+  </section>
+
+  <section class="home-section research-section" id="lacuna" aria-labelledby="research-title">
+    <div class="research-copy">
+      <h2 id="research-title">My work at Exea Labs</h2>
+      <p>I’m working on paper retrieval for <a class="quiet-link" href="https://lacuna.exealabs.org/">Lacuna</a>, a tool that helps researchers find gaps in the literature.</p>
+      <p>Inspired by <a class="quiet-link" href="https://arxiv.org/abs/2511.02770">AMER</a>, I’m exploring how a modified <a class="quiet-link" href="https://arxiv.org/abs/2510.04871">Tiny Recursive Model (TRM)</a> could turn one question into several search vectors. Each vector would explore a different angle. The papers found in each round would help the model refine those vectors for the next search.</p>
+    </div>
+    <figure class="search-example" role="img" aria-label="Example of one question leading to three searches. How does a robot know where it is? Relevant papers might cover place recognition, visual odometry, or map matching.">
+      <span class="search-question">How does a robot know where it is?</span>
+      <img src="{{ '/assets/search-vectors.svg' | relative_url }}" width="152" height="216" alt="">
+      <span>Place recognition</span>
+      <span>Visual odometry</span>
+      <span>Map matching</span>
     </figure>
   </section>
 
@@ -64,8 +80,11 @@ permalink: /
   </section>
   {% endif %}
 
-  <section class="online-section" aria-labelledby="contact-title">
-    <h2 id="contact-title">Find me online</h2>
-    <p>My code lives on <a class="quiet-link" href="https://github.com/maxchen1105">github.com/maxchen1105</a>.</p>
+  <section class="online-section" id="contact" aria-labelledby="contact-title">
+    <div>
+      <h2 id="contact-title">Get in touch</h2>
+      <p>If you have a paper to share or a project in mind, I’d love to hear from you. I’m open to research collaborations, internships, and other positions.</p>
+    </div>
+    <a class="primary-link" href="https://maxchen1105.carrd.co/">Reach out via Carrd</a>
   </section>
 </div>

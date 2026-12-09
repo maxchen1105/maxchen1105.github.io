@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="152" height="216" viewBox="0 0 152 216" fill="none">
+  <defs>
+    <g id="papers" fill="currentColor">
+      <ellipse rx="32" ry="22" fill-opacity=".08" stroke="currentColor" stroke-opacity=".55" stroke-dasharray="3 3"/>
+      <circle cx="-19" cy="-6" r="2.6"/>
+      <circle cx="-11" cy="10" r="3.4"/>
+      <circle cx="-6" cy="-13" r="2.2"/>
+      <circle cx="2" cy="5" r="2.9"/>
+      <circle cx="10" cy="-8" r="3.5"/>
+      <circle cx="14" cy="11" r="2.1"/>
+      <circle cx="23" cy="1" r="2.7"/>
+    </g>
+    <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M0 0 6 3 0 6 1.5 3Z" fill="#355f50"/>
+    </marker>
+  </defs>
+  <use href="#papers" transform="translate(113 36) rotate(-23)" color="#28725b"/>
+  <use href="#papers" transform="translate(121 108) rotate(12) scale(-.93 .98)" color="#a16735"/>
+  <use href="#papers" transform="translate(113 180) rotate(26) scale(1 -1)" color="#486b82"/>
+  <g stroke="#355f50" stroke-width="1.7" marker-end="url(#arrow)">
+    <path d="M12 108 97 47"/>
+    <path d="M12 108H101"/>
+    <path d="M12 108 97 169"/>
+  </g>
+  <circle cx="12" cy="108" r="10" fill="#edf3e9" stroke="#527964"/>
+  <circle cx="12" cy="108" r="6" fill="#244f40"/>
+</svg>
