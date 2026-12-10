@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-labelledby="title desc">
+  <title id="title">What a single search probe can miss</title>
+  <desc id="desc">The arrow ends among papers close to the query in embedding space. Three orange diamonds beyond the search radius mark papers with a useful proof technique, a training method and a failed experiment.</desc>
+  <defs>
+    <pattern id="grid" patternUnits="userSpaceOnUse" width="20" height="20">
+      <circle cx="10" cy="10" r=".9" fill="#cedbcd"/>
+    </pattern>
+    <g id="missed">
+      <circle r="15" fill="#fae8d3"/>
+      <path d="M0 -9 9 0 0 9 -9 0Z" fill="#c06a32" stroke="#914717" stroke-width="1.5"/>
+    </g>
+    <style>
+      text { font: 600 18px Arial, Helvetica, sans-serif; text-anchor: middle; }
+      @media (max-width: 520px) { text { font-size: 22px; } }
+    </style>
+  </defs>
+  <rect width="640" height="360" fill="#f1f5ee"/>
+  <rect width="640" height="360" fill="url(#grid)"/>
+
+  <!-- Other papers in the surrounding embedding space. -->
+  <g fill="#b5c6ba">
+    <circle cx="36" cy="112" r="4"/><circle cx="61" cy="142" r="3.5"/>
+    <circle cx="95" cy="121" r="4.5"/><circle cx="168" cy="138" r="4"/>
+    <circle cx="83" cy="173" r="3.5"/><circle cx="116" cy="158" r="4"/>
+    <circle cx="147" cy="188" r="4.5"/><circle cx="183" cy="171" r="3.5"/>
+    <circle cx="211" cy="65" r="4"/><circle cx="187" cy="92" r="3.5"/>
+    <circle cx="176" cy="272" r="4.5"/><circle cx="114" cy="313" r="4"/>
+    <circle cx="202" cy="323" r="3.5"/><circle cx="226" cy="282" r="4"/>
+    <circle cx="270" cy="308" r="4.5"/><circle cx="318" cy="326" r="3.5"/>
+    <circle cx="373" cy="302" r="4"/><circle cx="425" cy="270" r="3.5"/>
+    <circle cx="419" cy="72" r="3.5"/><circle cx="452" cy="101" r="4"/>
+    <circle cx="481" cy="155" r="4.5"/><circle cx="445" cy="177" r="4"/>
+    <circle cx="544" cy="133" r="4"/><circle cx="582" cy="108" r="3.5"/>
+    <circle cx="569" cy="166" r="4.5"/><circle cx="607" cy="191" r="4"/>
+    <circle cx="512" cy="186" r="3.5"/><circle cx="460" cy="221" r="4"/>
+    <circle cx="534" cy="235" r="4"/><circle cx="559" cy="260" r="3.5"/>
+    <circle cx="597" cy="236" r="4.5"/><circle cx="508" cy="261" r="3.5"/>
+  </g>
+
+  <!-- The nearby papers are grouped around the probe's endpoint. -->
+  <circle cx="312" cy="180" r="110" fill="#d8eadb" stroke="#56846d" stroke-width="1.7" stroke-dasharray="5 5"/>
+  <g fill="#33755b">
+    <circle cx="282" cy="102" r="5.5"/><circle cx="334" cy="94" r="5"/>
+    <circle cx="363" cy="118" r="6"/><circle cx="245" cy="128" r="5"/>
+    <circle cx="306" cy="127" r="6"/><circle cx="277" cy="149" r="5.5"/>
+    <circle cx="231" cy="170" r="5"/><circle cx="337" cy="153" r="5.5"/>
+    <circle cx="389" cy="158" r="5"/><circle cx="364" cy="185" r="6"/>
+    <circle cx="397" cy="201" r="5.5"/><circle cx="242" cy="221" r="5.5"/>
+    <circle cx="287" cy="209" r="6"/><circle cx="343" cy="212" r="5"/>
+    <circle cx="370" cy="244" r="5"/><circle cx="312" cy="243" r="5.5"/>
+    <circle cx="268" cy="252" r="5"/><circle cx="326" cy="270" r="5"/>
+  </g>
+  <path d="M312 46V69" stroke="#56846d" stroke-width="1.5"/>
+  <text x="312" y="35" fill="#24553f">Similar papers</text>
+
+  <g stroke="#173e31" stroke-width="3">
+    <path d="M60 229 301 182"/>
+    <circle cx="60" cy="229" r="5" fill="#f1f5ee"/>
+  </g>
+  <path d="M312 180 290 176 295 190Z" fill="#173e31"/>
+  <circle cx="312" cy="180" r="12" fill="none" stroke="#173e31" stroke-width="1.5"/>
+  <circle cx="312" cy="180" r="4.5" fill="#173e31"/>
+  <text x="91" y="264" fill="#173e31">Search probe</text>
+
+  <!-- Useful contributions in papers outside the retrieved neighbourhood. -->
+  <g fill="none" stroke="#af683d" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M97 65V78L137 102"/>
+    <path d="M532 68V81L500 111"/>
+    <path d="M518 305V296L470 269"/>
+  </g>
+  <use href="#missed" x="137" y="102"/>
+  <use href="#missed" x="500" y="111"/>
+  <use href="#missed" x="470" y="269"/>
+  <g fill="#87431d">
+    <text x="100" y="55">Proof technique</text>
+    <text x="532" y="58">Training method</text>
+    <text x="516" y="329">Failed experiment</text>
+  </g>
+</svg>

@@ -298,12 +298,43 @@ a:focus-visible, button:focus-visible { outline: 2px solid #306b55; outline-offs
   text-decoration: underline;
 }
 .post-navigation + .post { padding-top: 24px; }
-.post-title { margin: 0 0 20px; font-size: clamp(2.8rem, 5.3vw, 5rem); letter-spacing: -0.03em; }
-.post-content { overflow-wrap: break-word; }
+.post-title {
+  margin: 0 0 16px;
+  font-size: clamp(2.55rem, 7.2vw, 4rem);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.post-content { overflow-wrap: break-word; line-height: 1.72; }
+.post-content > p { margin: 0 0 1.1em; text-wrap: pretty; }
 .post-content h2, .post-content h3 { margin-top: 1.3em; color: var(--ink); font-family: var(--display); line-height: 1.15; }
-.post-content h2 { font-size: 2.3rem; }
+.post-content h2 {
+  margin: clamp(2.25rem, 5vw, 3rem) 0 1rem;
+  font-size: clamp(1.8rem, 4vw, 2.25rem);
+  font-weight: 700;
+  text-wrap: balance;
+  break-after: avoid;
+}
 .post-content h3 { font-size: 1.85rem; }
 .post-content a { text-decoration: underline; }
+.post-figure { margin: clamp(1.75rem, 4vw, 2.5rem) 0; break-inside: avoid; }
+.post-figure img {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.post-figure figcaption {
+  margin: 12px auto 0;
+  max-width: 66ch;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  text-align: center;
+  text-wrap: balance;
+}
 pre, code { border-color: #d6dfd3; background-color: #eef2ea; }
 pre { padding: 16px; overflow-x: auto; }
 blockquote { border-color: #90ae98; color: var(--muted); }
