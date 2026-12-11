@@ -1,0 +1,22 @@
+---
+layout: default
+---
+<section class="notes-archive" aria-labelledby="notes-heading">
+  <h1 id="notes-heading">My Notes</h1>
+  <nav class="notes-tabs" aria-label="Note categories">
+    <a href="{{ '/notes/' | relative_url }}"{% if page.notes_section == 'courses' %} aria-current="page"{% endif %}>Courses</a>
+    <a href="{{ '/notes/papers/' | relative_url }}"{% if page.notes_section == 'papers' %} aria-current="page"{% endif %}>Papers</a>
+  </nav>
+
+  {% assign directory = '_notes/' | append: page.notes_section | append: '/' %}
+  {% assign entries = site.notes | where_exp: 'note', 'note.relative_path contains directory' | sort: 'title' %}
+  {% if entries.size > 0 %}
+    <ul class="notes-list" role="list">
+      {% for entry in entries %}
+        <li><a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a></li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="notes-empty">{{ content }}</div>
+  {% endif %}
+</section>

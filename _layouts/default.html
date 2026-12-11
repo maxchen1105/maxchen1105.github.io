@@ -14,7 +14,7 @@
           {% for path in site.header_pages %}
             {% assign item = site.pages | where: 'path', path | first %}
             {% if item.title %}
-              <a href="{{ item.url | relative_url }}"{% if item.url == page.url %} aria-current="page"{% endif %}>{{ item.title | escape }}</a>
+              <a href="{{ item.url | relative_url }}"{% if item.url == page.url %} aria-current="page"{% elsif item.url == page.nav_parent %} aria-current="location"{% endif %}>{{ item.title | escape }}</a>
             {% endif %}
           {% endfor %}
         </nav>

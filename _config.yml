@@ -10,3 +10,18 @@ markdown: kramdown
 header_pages:
   - index.md
   - blogs.md
+  - notes.md
+
+# Put notes in _notes/courses/ or _notes/papers/ with a title in the front matter.
+collections:
+  notes:
+    output: true
+    permalink: /notes/:path/
+
+defaults:
+  - scope:
+      path: ""
+      type: notes
+    values:
+      layout: page
+      nav_parent: /notes/
