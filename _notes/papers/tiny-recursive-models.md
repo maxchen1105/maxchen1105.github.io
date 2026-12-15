@@ -57,9 +57,7 @@ A large difference between the original TRM and the original HRM are the weights
 - TTC only makes it worse
 - CoT and TTC are not good solutions
 
-## The benefit from recursive reasoning can be massively improved
-
-- .
+The benefit from recursive reasoning can be massively improved
 
 ## Adaptive computational time (ACT) for HRMs
 
