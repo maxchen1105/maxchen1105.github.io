@@ -39,8 +39,10 @@ A large difference between the original TRM and the original HRM are the weights
 - Applying a training loss to predictions during the reasoning process, not only to the final prediction of a model.
 - In TRMs
   - Supervising the model every time it refines $$y$$, across successive supervision steps.
-- $$L_t = \ell(y_t, y^*)$$
-  - $$y_t$$: candidate answer at step $$t$$
+
+$$L_t = \ell(y_t, y^*)$$
+
+- $$y_t$$: candidate answer at step $$t$$
 - Basically: Loss at every step, not just the end.
 
 ## Importance of deep supervision
@@ -53,7 +55,7 @@ A large difference between the original TRM and the original HRM are the weights
 ## LLMs rely on CoT and TTC to emulate human reasoning
 
 - CoT is really expensive
-- Needs high-quality reasoning data(not much available)
+- Needs high-quality reasoning data (not much available)
 - TTC only makes it worse
 - CoT and TTC are not good solutions
 
@@ -64,45 +66,63 @@ The benefit from recursive reasoning can be massively improved
 - Allows HRMs and TRMs to decide how much computation to spend on one problem.
 - Introduced in the HRMs paper
 - The model learns when to stop reasoning instead of having a fixed set of loops.
-- Q-head
-  - Additional prediction head
-  - $$(q_{\mathrm{halt}}, q_{\mathrm{continue}}) = f_Q(z_H)$$
-    - If $$q_{\mathrm{halt}} > q_{\mathrm{continue}}$$, the model moves on
-    - $$f_Q$$ is learnt; $$q_{\mathrm{halt}}$$ and $$q_{\mathrm{continue}}$$ estimates the value of continuing and stopping
+
+### Q-head
+
+Additional prediction head
+
+$$(q_{\mathrm{halt}}, q_{\mathrm{continue}}) = f_Q(z_H)$$
+
+- If $$q_{\mathrm{halt}} > q_{\mathrm{continue}}$$, the model moves on
+- $$f_Q$$ is learnt; $$q_{\mathrm{halt}}$$ and $$q_{\mathrm{continue}}$$ estimates the value of continuing and stopping
 
 ## How does TRM simplify ACT?
 
-- $$q_{\mathrm{halt}} = f_Q(y)$$
+$$q_{\mathrm{halt}} = f_Q(y)$$
+
 - By removing the need to estimate the value of continuing to reason
 - TRMs learn to predict whether the current answer is correct and uses that to decide when to stop
 
 ## ACT in TRMs
 
-- Halt score
-  - $$q_{\mathrm{halt}} = W_Q y + b_Q$$
-- Halting probability
-  - $$p_{\mathrm{halt}} = \sigma(q_{\mathrm{halt}})$$
-- Target
-  - $$t_{\mathrm{halt}} = \mathbf{1}[\hat y = y_{\mathrm{true}}]$$
-    - $$\hat y = \arg\max(W_O y)$$, no bias
-- Training objective
-  - $$L = L_{\mathrm{prediction}} + L_{\mathrm{halt}}$$
-  - $$
-    \begin{aligned}
-    L_{\mathrm{halt}} &= \mathrm{BCE}(p_{\mathrm{halt}}, t_{\mathrm{halt}}) \\
-    &= -t_{\mathrm{halt}}\log(p_{\mathrm{halt}}) \\
-    &\quad - (1-t_{\mathrm{halt}})\log(1-p_{\mathrm{halt}})
-    \end{aligned}
-    $$
+### Halt score
+
+$$q_{\mathrm{halt}} = W_Q y + b_Q$$
+
+### Halting probability
+
+$$p_{\mathrm{halt}} = \sigma(q_{\mathrm{halt}})$$
+
+### Target
+
+$$t_{\mathrm{halt}} = \mathbf{1}[\hat y = y_{\mathrm{true}}]$$
+
+$$\hat y = \arg\max(W_O y)$$, no bias
+
+### Training objective
+
+$$L = L_{\mathrm{prediction}} + L_{\mathrm{halt}}$$
+
+$$
+\begin{aligned}
+L_{\mathrm{halt}} &= \mathrm{BCE}(p_{\mathrm{halt}}, t_{\mathrm{halt}}) \\
+&= -t_{\mathrm{halt}}\log(p_{\mathrm{halt}}) \\
+&\quad - (1-t_{\mathrm{halt}})\log(1-p_{\mathrm{halt}})
+\end{aligned}
+$$
+
 - The stopping condition is $$q_{\mathrm{halt}} > 0$$
   - Since $$\sigma(0) = 0.5$$, this is also equivalent to $$p_{\mathrm{halt}} > 0.5$$
   - They give $$q_{\mathrm{halt}} > 0$$ since that way, the sigmoid does not need to be computed. It can simply check whether the logit is positive or negative.
-- Basically:
-  1. Get the predicted answer, $$\hat y = \arg\max(W_O y)$$
-  2. Compare it with the actual answer $$y^*$$ to generate the halting target. If it is the same, $$t_{\mathrm{halt}} = 1$$, else $$t_{\mathrm{halt}} = 0$$.
-  3. Calculate the predicted halting probability: $$p_{\mathrm{halt}} = \sigma(W_Q y + b_Q)$$
-  4. Train the halting head using BCE: $$L_{\mathrm{halt}} = \mathrm{BCE}(p_{\mathrm{halt}}, t_{\mathrm{halt}})$$
-  5. Decide whether to halt.
+
+Basically:
+
+1. Get the predicted answer, $$\hat y = \arg\max(W_O y)$$
+2. Compare it with the actual answer $$y^*$$ to generate the halting target. If it is the same, $$t_{\mathrm{halt}} = 1$$, else $$t_{\mathrm{halt}} = 0$$.
+3. Calculate the predicted halting probability: $$p_{\mathrm{halt}} = \sigma(W_Q y + b_Q)$$
+4. Train the halting head using BCE: $$L_{\mathrm{halt}} = \mathrm{BCE}(p_{\mathrm{halt}}, t_{\mathrm{halt}})$$
+5. Decide whether to halt.
+
 - Even if the answer is correct, the TRM may continue reasoning since its halting head has not yet learned how to recognize correctness.
 
 ## Gradient calculations in TRM
@@ -125,7 +145,6 @@ The benefit from recursive reasoning can be massively improved
   - $$D$$ is the embedding dimension per token
 - $$L \ll D$$ for the TRM’s chosen input method
 - What would self-attention do?
-  - .
 - What would we use in place of a transformer?
 - When will this be beneficial? How is it better?
   - When the input size is fixed, and the number of tokens is not too high
@@ -149,28 +168,35 @@ The benefit from recursive reasoning can be massively improved
 - Maintain two sets of weights, not just one
   - $$\theta_t$$: Actual weights being trained through backpropagation
   - $$\bar{\theta}_t$$: Exponentially averaged weights
-- After each step, update the EMA weights:
-  - $$\bar{\theta}_t = \beta \bar{\theta}_{t-1} + (1 - \beta)\theta_t$$
-  - $$\beta$$ is the decay coefficient. The paper uses $$\beta = 0.999$$
-    - They use a very high value for $$\beta$$, but it is justified because there are tens of thousands of runs.
-  - Expand $$\bar{\theta}_t$$:
-    - $$
-      \begin{aligned}
-      \bar{\theta}_t &= (1-\beta)\theta_t \\
-      &\quad + \beta(1-\beta)\theta_{t-1} \\
-      &\quad + \beta^2(1-\beta)\theta_{t-2} \\
-      &\quad + \beta^3(1-\beta)\theta_{t-4} \\
-      &\quad + \cdots
-      \end{aligned}
-      $$
-    - $$
-      \begin{aligned}
-      \bar{\theta}_T &= (1-\beta) \sum_{t=1}^{T} \beta^{t-1}\theta_{T-t+1} \\
-      &\quad + \beta^T \bar{\theta}_0
-      \end{aligned}
-      $$
-    - It is like an exponential/recursive function
-  - The contribution/impact of a past $$\theta$$ decreases exponentially with age
+
+After each step, update the EMA weights:
+
+$$\bar{\theta}_t = \beta \bar{\theta}_{t-1} + (1 - \beta)\theta_t$$
+
+- $$\beta$$ is the decay coefficient. The paper uses $$\beta = 0.999$$
+  - They use a very high value for $$\beta$$, but it is justified because there are tens of thousands of runs.
+
+Expand $$\bar{\theta}_t$$:
+
+$$
+\begin{aligned}
+\bar{\theta}_t &= (1-\beta)\theta_t \\
+&\quad + \beta(1-\beta)\theta_{t-1} \\
+&\quad + \beta^2(1-\beta)\theta_{t-2} \\
+&\quad + \beta^3(1-\beta)\theta_{t-4} \\
+&\quad + \cdots
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+\bar{\theta}_T &= (1-\beta) \sum_{t=1}^{T} \beta^{t-1}\theta_{T-t+1} \\
+&\quad + \beta^T \bar{\theta}_0
+\end{aligned}
+$$
+
+- It is like an exponential/recursive function
+- The contribution/impact of a past $$\theta$$ decreases exponentially with age
 - EMA does not guarantee better generalization. It just stabilizes the model’s weights.
 
 ## Number of reasoning steps and performance
