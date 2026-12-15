@@ -40,7 +40,7 @@ A large difference between the original TRM and the original HRM are the weights
 - In TRMs
   - Supervising the model every time it refines $$y$$, across successive supervision steps.
 
-$$L_t = \ell(y_t, y^*)$$
+$$\mathcal{L}_t = \ell(y_t, y^*)$$
 
 - $$y_t$$: candidate answer at step $$t$$
 - Basically: Loss at every step, not just the end.
@@ -101,11 +101,11 @@ $$\hat y = \arg\max(W_O y)$$, no bias
 
 ### Training objective
 
-$$L = L_{\mathrm{prediction}} + L_{\mathrm{halt}}$$
+$$\mathcal{L} = \mathcal{L}_{\mathrm{prediction}} + \mathcal{L}_{\mathrm{halt}}$$
 
 $$
 \begin{aligned}
-L_{\mathrm{halt}} &= \mathrm{BCE}(p_{\mathrm{halt}}, t_{\mathrm{halt}}) \\
+\mathcal{L}_{\mathrm{halt}} &= \mathrm{BCE}(p_{\mathrm{halt}}, t_{\mathrm{halt}}) \\
 &= -t_{\mathrm{halt}}\log(p_{\mathrm{halt}}) \\
 &\quad - (1-t_{\mathrm{halt}})\log(1-p_{\mathrm{halt}})
 \end{aligned}
@@ -120,7 +120,7 @@ Basically:
 1. Get the predicted answer, $$\hat y = \arg\max(W_O y)$$
 2. Compare it with the actual answer $$y^*$$ to generate the halting target. If it is the same, $$t_{\mathrm{halt}} = 1$$, else $$t_{\mathrm{halt}} = 0$$.
 3. Calculate the predicted halting probability: $$p_{\mathrm{halt}} = \sigma(W_Q y + b_Q)$$
-4. Train the halting head using BCE: $$L_{\mathrm{halt}} = \mathrm{BCE}(p_{\mathrm{halt}}, t_{\mathrm{halt}})$$
+4. Train the halting head using BCE: $$\mathcal{L}_{\mathrm{halt}} = \mathrm{BCE}(p_{\mathrm{halt}}, t_{\mathrm{halt}})$$
 5. Decide whether to halt.
 
 - Even if the answer is correct, the TRM may continue reasoning since its halting head has not yet learned how to recognize correctness.
@@ -162,7 +162,7 @@ Basically:
 ## Exponential Moving Average (EMA)
 
 - HRM tends to overfit rapidly and experience instability for small datasets such as the ones in Sudoku-extreme and Maze-Hard
-- Ordinary gradient descent uses $$\theta_{t+1} = \theta_t + \eta \nabla_\theta L$$
+- Ordinary gradient descent uses $$\theta_{t+1} = \theta_t + \eta \nabla_\theta \mathcal{L}$$
   - Every step modifies the weights
   - The weights can fluctuate because different batches produce different gradients
 - Maintain two sets of weights, not just one
