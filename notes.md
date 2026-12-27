@@ -2,7 +2,7 @@
 layout: notes-index
 title: My Notes
 permalink: /notes/
-notes_section: courses
+notes_section: papers
 ---
 
-No course notes yet.
+No paper notes yet.
