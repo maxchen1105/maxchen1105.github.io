@@ -1,5 +1,6 @@
 ---
 title: "Beyond Single Embeddings: Capturing Diverse Targets with Multi-Query Retrieval"
+study_order: 2
 ---
 
 These are my notes on the paper with AI-assisted learning, not AI-generated notes. Please refer to the [original publication](https://arxiv.org/abs/2511.02770) for authoritative details.

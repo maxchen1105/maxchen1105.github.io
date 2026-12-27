@@ -1,5 +1,6 @@
 ---
 title: "Recursive Dense Retrieval"
+study_order: 4
 ---
 
 These are my notes on the paper with AI-assisted learning, not AI-generated notes. Please refer to the [original publication](https://arxiv.org/abs/2612.18472) for authoritative details.

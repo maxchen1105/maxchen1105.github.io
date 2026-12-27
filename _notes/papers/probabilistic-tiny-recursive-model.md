@@ -1,5 +1,6 @@
 ---
 title: "Probabilistic Tiny Recursive Model"
+study_order: 3
 ---
 
 These are my notes on the paper with AI-assisted learning, not AI-generated notes. Please refer to the [original publication](https://arxiv.org/abs/2605.19943) for authoritative details.

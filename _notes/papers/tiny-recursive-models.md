@@ -1,5 +1,6 @@
 ---
 title: "Less is More: Recursive Reasoning with Tiny Networks"
+study_order: 1
 ---
 
 These are my notes on the paper with AI-assisted learning, not AI-generated notes. Please refer to the original publication for authoritative details.

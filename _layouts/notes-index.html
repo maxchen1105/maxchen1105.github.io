@@ -10,6 +10,10 @@ layout: default
 
   {% assign directory = '_notes/' | append: page.notes_section | append: '/' %}
   {% assign entries = site.notes | where_exp: 'note', 'note.relative_path contains directory' | sort: 'title' %}
+  {% if page.notes_section == 'papers' %}
+    {% comment %}Higher study_order values identify more recently studied papers.{% endcomment %}
+    {% assign entries = entries | sort: 'study_order' | reverse %}
+  {% endif %}
   {% if entries.size > 0 %}
     <ul class="notes-list" role="list">
       {% for entry in entries %}

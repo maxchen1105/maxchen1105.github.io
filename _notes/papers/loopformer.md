@@ -1,5 +1,6 @@
 ---
 title: "LoopFormer: Elastic-Depth Looped Transformers for Latent Reasoning via Shortcut Modulation"
+study_order: 5
 ---
 
 These are my notes on the paper with AI-assisted learning, not AI-generated notes. Please refer to the [original publication](https://arxiv.org/abs/2602.11451) for authoritative details.
