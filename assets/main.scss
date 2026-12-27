@@ -339,7 +339,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #306b55; outline-offs
 .post-content h2, .post-content h3 { margin-top: 1.3em; color: var(--ink); font-family: var(--display); line-height: 1.15; }
 .post-content h2 {
   margin: clamp(2.25rem, 5vw, 3rem) 0 1rem;
-  font-size: clamp(1.8rem, 4vw, 2.25rem);
+  font-size: clamp(2rem, 4.4vw, 2.5rem);
   font-weight: 700;
   text-wrap: balance;
   break-after: avoid;
